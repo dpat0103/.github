@@ -9,6 +9,11 @@ After a release, run `scripts/sync.ps1` to open a pull request in each project r
 
 ## [Unreleased]
 
+### Fixed
+
+- New repositories get private vulnerability reporting turned on, and lose GitHub's
+  `accessibility` default label along with the others. (#1)
+
 ## [1.0.0] - 2026-12-14
 
 ### Added

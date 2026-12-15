@@ -115,7 +115,12 @@ function Set-SecurityFeatures {
         Invoke-Change "turn on secret scanning, push protection and private vulnerability reporting for $Repo" {
             $r = Invoke-Gh @('api', '-X', 'PATCH', "repos/$Repo", '--input', '-') -InputText $body -Allow
             if ($r.ExitCode -ne 0) { Write-Warning "Secret scanning was not turned on: $($r.Output)" }
-            Invoke-Gh @('api', '-X', 'PUT', "repos/$Repo/private-vulnerability-reporting") -Allow | Out-Null
+            # Under the CLI's default API version this PUT returns 204 without changing anything,
+            # so pin the version and read the setting back.
+            $pvr = @('-H', 'X-GitHub-Api-Version: 2022-11-28')
+            Invoke-Gh (@('api', '-X', 'PUT', "repos/$Repo/private-vulnerability-reporting") + $pvr) -Allow | Out-Null
+            $enabled = (Invoke-Gh (@('api', "repos/$Repo/private-vulnerability-reporting", '--jq', '.enabled') + $pvr) -Allow).Output
+            if ($enabled -ne 'true') { Write-Warning "Private vulnerability reporting is still off for $Repo. Turn it on under Settings > Security." }
         }
     } else {
         Write-Host '  Secret scanning and private vulnerability reporting need a public repository (or a paid plan); skipped.' -ForegroundColor DarkGray
@@ -133,7 +138,7 @@ function Sync-Labels {
         }
     }
     if ($RemoveDefaults) {
-        $defaults = 'bug', 'documentation', 'duplicate', 'enhancement', 'good first issue', 'help wanted', 'invalid', 'question', 'wontfix'
+        $defaults = 'accessibility', 'bug', 'documentation', 'duplicate', 'enhancement', 'good first issue', 'help wanted', 'invalid', 'question', 'wontfix'
         Invoke-Change "remove GitHub's default labels from $Repo" {
             foreach ($d in $defaults) { Invoke-Gh @('label', 'delete', $d, '--repo', $Repo, '--yes') -Allow | Out-Null }
         }
