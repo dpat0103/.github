@@ -1,0 +1,33 @@
+name: Decision
+description: An open design decision to discuss and record as an ADR
+labels: ["type:decision"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Decision needed
+      description: The question, in plain language.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What depends on this decision, and what goes wrong if it is made badly.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: Two or three realistic options, each with its strengths and weaknesses.
+      value: |
+        1. **Option A:** 
+        2. **Option B:** 
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision and reasoning
+      description: Filled in by the owner. Close this issue with a link to the ADR.

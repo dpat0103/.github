@@ -1,0 +1,11 @@
+[
+  { "name": "type:feature",    "color": "0E8A16", "description": "New capability or change in behavior" },
+  { "name": "type:bug",        "color": "D73A4A", "description": "Incorrect behavior or regression" },
+  { "name": "type:chore",      "color": "6F42C1", "description": "Tooling, CI, refactoring or repository upkeep" },
+  { "name": "type:docs",       "color": "0075CA", "description": "Documentation only" },
+  { "name": "type:decision",   "color": "5319E7", "description": "Open design decision, closes with an ADR" },
+  { "name": "priority:high",   "color": "B60205", "description": "Do next" },
+  { "name": "priority:medium", "color": "FBCA04", "description": "Do soon" },
+  { "name": "priority:low",    "color": "C2E0C6", "description": "Do when there is time" },
+  { "name": "dependencies",    "color": "0366D6", "description": "Dependency update" }
+]

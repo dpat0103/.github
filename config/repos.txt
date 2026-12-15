@@ -1,0 +1,6 @@
+# Repositories that scripts/sync.ps1 updates, one per line, as owner/name.
+# Lines starting with # are ignored.
+dpat0103/RUSnipeZ
+dpat0103/flare-and-tell
+dpat0103/CivicLens
+dpat0103/lifecycle-hub

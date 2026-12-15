@@ -1,0 +1,40 @@
+name: Bug
+description: Something behaves differently than it should
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional data in examples and screenshots. Report security problems privately as described in SECURITY.md.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: The behavior you saw and its impact. Paste log lines and error messages as text. If the problem is visible, add a screenshot of it, cropped and with fictional data.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1. 
+        2. 
+        3. 
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, commit or environment
+      description: For example v3.12.0, a commit SHA, the browser or the operating system.
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: Root cause
+      description: Filled in after investigating. Name the regression test that now prevents it.
