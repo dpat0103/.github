@@ -35,4 +35,4 @@ Use fictional data, crop to what matters, and note the viewport or theme when la
 - [ ] `CHANGELOG.md` updated under Unreleased, if users will notice
 - [ ] Docs or README updated, if behavior or setup changed
 - [ ] Screenshots attached, if users will see a difference
-- [ ] I can explain every line of this change
+- [ ] Non-trivial code is explained above: what it does, why it has that shape and what could go wrong

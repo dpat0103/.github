@@ -82,7 +82,7 @@ Each project adds its own `area:<name>` labels. Do not use GitHub's default labe
 - **Standing agreements.** Attribution is added without asking only for a process the owner has explicitly agreed to and written down, in the "Project rules" section of the repository's `AGENTS.md` or in the owner's global instructions. The agreement names the process, for example "commits made by the nightly dependency job carry `Assisted-by: OpenAI Codex`". Nothing outside that written scope is covered.
 - **Tool defaults do not count as agreement.** When a tool adds attribution by default, turn the default off or remove the attribution before committing or publishing.
 - Claiming credit never means misreporting work. Test results, review status and what was or was not checked are always reported accurately.
-- The owner must be able to explain every line that merges. When an assistant writes something non-trivial, it explains what the code does, why it has that shape and what could go wrong.
+- The owner must be able to explain the code that ships. When an assistant writes something non-trivial, it explains in the pull request what the code does, why it has that shape and what could go wrong, so the owner can follow it before or after the merge. Never state that the owner read or approved a change unless they did.
 
 ## 8. Screenshots and visual evidence
 
