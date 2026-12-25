@@ -10,7 +10,7 @@ A project's own section in its `AGENTS.md` may add rules or override one of thes
 - Assistants propose and implement. For anything beyond a small, local change, describe the approach, one alternative and the tradeoffs, then wait for approval before writing code.
 - Never make an open decision silently. If a task depends on something the owner has not decided, stop and ask, or leave a `TODO(owner):` comment with the question and continue only on the parts that do not depend on it.
 - Assistants have the owner's standing permission to commit, push working branches, open pull requests and merge them on the owner's behalf, without asking each time. This covers work the owner asked for, once it meets the merge conditions in section 6. If the owner says to hold or wants to review first, wait.
-- Never deploy, publish a release, change repository settings or create cloud resources unless the owner asks for that specific action in the current conversation. If merging would itself trigger one of these, ask before merging.
+- Never deploy, publish a release, change repository settings or create cloud resources unless the owner asks for that specific action in the current conversation. A deployment that the repository already runs automatically when `main` changes counts as part of the merge; starting any other deployment does not.
 - Never force-push, and never push directly to `main`: changes reach it through a pull request, except the first setup commit of a new repository (section 4).
 - Be honest about what was and was not done. Never report a test, check or review that did not happen.
 - The owner takes credit for the work. Never add AI attribution anywhere without the owner's confirmation (section 7).

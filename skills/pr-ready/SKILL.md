@@ -18,4 +18,4 @@ Take the current branch through a pull request to merge, following sections 4 to
    * Labels: the same `type:` label as the issue.
 8. **Show the owner** the commit list, the title, the description, the labels and the screenshots.
 9. Push the branch and open the pull request with `gh pr create`, adding each screenshot with `--attach '<path>#<alt text>'` so the references in the description point at the uploads. Open it as a draft if any check was skipped.
-10. **Merge** when every condition in section 6 is met: wait for CI, then run `gh pr merge <number> --squash` and give the owner the link. If a condition is not met, or merging would trigger a deployment or release the owner did not ask for, leave the pull request open and say what is missing.
+10. **Merge** when every condition in section 6 is met: wait for CI, then run `gh pr merge <number> --squash` and give the owner the link. If a condition is not met, leave the pull request open and say what is missing.

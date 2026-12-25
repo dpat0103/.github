@@ -15,8 +15,9 @@ After a release, run `scripts/sync.ps1` to open a pull request in each project r
 
 - Assistants may now push working branches, open pull requests and squash merge them on the
   owner's behalf without asking each time, once CI and the independent review pass.
-  Deployments, releases, repository settings and cloud resources still need a specific
-  request, and the owner is still the only credited author.
+  A deployment the repository already runs when `main` changes counts as part of the merge.
+  Other deployments, releases, repository settings and cloud resources still need a
+  specific request, and the owner is still the only credited author.
 - The `pr-ready` skill commits, pushes, opens the pull request and merges it under the same
   conditions.
 
