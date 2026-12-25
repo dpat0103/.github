@@ -10,8 +10,8 @@
       project's own text is left as it is. If there is no AGENTS.md, one is created from
       templates/AGENTS.md.
     - Makes sure CLAUDE.md imports AGENTS.md (creates it, or adds "@AGENTS.md" at the top).
-    - Commits on chore/sync-standards-v<version>, pushes, and opens a pull request for you to
-      review and merge. Nothing is pushed to main.
+    - Commits on chore/sync-standards-v<version>, pushes, and opens a pull request in each
+      repository. Nothing is pushed to main.
 
     -Labels and -Settings also apply the shared labels (create or update only, never delete)
     and the squash-only merge settings directly to the repository. They are off by default.
