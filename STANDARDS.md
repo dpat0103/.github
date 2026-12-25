@@ -6,10 +6,12 @@ A project's own section in its `AGENTS.md` may add rules or override one of thes
 
 ## 1. Who decides
 
-- The owner decides product scope, architecture, new dependencies, data and privacy handling, public visibility, merges, releases and deployments.
+- The owner decides product scope, architecture, new dependencies, data and privacy handling, public visibility, releases and deployments.
 - Assistants propose and implement. For anything beyond a small, local change, describe the approach, one alternative and the tradeoffs, then wait for approval before writing code.
 - Never make an open decision silently. If a task depends on something the owner has not decided, stop and ask, or leave a `TODO(owner):` comment with the question and continue only on the parts that do not depend on it.
-- Never merge a pull request, push to `main`, deploy, publish a release, change repository settings or create cloud resources unless the owner asks for that specific action in the current conversation.
+- Assistants have the owner's standing permission to commit, push working branches, open pull requests and merge them on the owner's behalf, without asking each time. This covers work the owner asked for, once it meets the merge conditions in section 6. If the owner says to hold or wants to review first, wait.
+- Never deploy, publish a release, change repository settings or create cloud resources unless the owner asks for that specific action in the current conversation. If merging would itself trigger one of these, ask before merging.
+- Never force-push, and never push directly to `main`: changes reach it through a pull request, except the first setup commit of a new repository (section 4).
 - Be honest about what was and was not done. Never report a test, check or review that did not happen.
 - The owner takes credit for the work. Never add AI attribution anywhere without the owner's confirmation (section 7).
 
@@ -61,8 +63,13 @@ Each project adds its own `area:<name>` labels. Do not use GitHub's default labe
 - For changes users can see, attach before-and-after screenshots (section 8).
 - Aim for a pull request that can be reviewed in one sitting: roughly 400 changed lines or fewer, excluding lockfiles and generated files. If it grows past that, propose a split.
 - Open it as a draft while work continues, and mark it ready when CI passes and the description is complete.
-- Before asking the owner to review, run an independent review of the diff (the `reviewer` agent, Claude Code's `/code-review`, or Codex review) and fix or report what it finds.
-- Merging belongs to the owner: **squash merge only**, after CI passes and the owner has read the change. The squash commit keeps the PR title and description, so the description follows the same credit rules as commits (section 7).
+- Before merging or asking the owner to review, run an independent review of the diff (the `reviewer` agent, Claude Code's `/code-review`, or Codex review) and fix or report what it finds.
+- The owner or an assistant acting for the owner may merge: **squash merge only**, for example `gh pr merge <number> --squash`. An assistant merges only when all of these are true, and otherwise leaves the pull request open and says why:
+  - every CI check has passed; if the repository has no CI, the relevant checks were run locally and passed
+  - the independent review is done and its must-fix findings are fixed
+  - the description is complete, and no review thread or owner decision is still open
+- After merging, the assistant tells the owner what merged, with a link. It never bypasses branch protection or a failing check to merge.
+- Merge with the owner's GitHub account, so the owner is the author of the squash commit. The squash commit keeps the PR title and description, so the description follows the same credit rules as commits (section 7).
 
 ## 7. Credit and AI attribution
 
